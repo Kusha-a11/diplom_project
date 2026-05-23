@@ -7,11 +7,11 @@ from typing import Dict, List  # noqa: F401
 def heatmap(df: pd.DataFrame, username: str) -> None:
     """Создаёт тепловую карту корреляции только для числовых столбцов"""
     try:
-        # Выбираем только числовые столбцы для корреляции
+        
         numeric_cols = df.select_dtypes(include=['int64', 'float64']).columns
         correlation_df = df[numeric_cols].corr()
         
-        # Создаём тепловую карту
+        
         plt.figure(figsize=(20, 15))
         sns.set(font_scale=1.5)
         k = sns.heatmap(correlation_df, annot=True, square=False)
@@ -26,13 +26,13 @@ def heatmap(df: pd.DataFrame, username: str) -> None:
 def driver_fn(username: str) -> None:
     """Обрабатывает данные и создаёт тепловую карту"""
     try:
-        # Читаем датасет
+        
         df = pd.read_csv(os.path.join('player_data', username, 'chess_dataset.csv'))
         
-        # Добавляем разницу рейтингов
+        
         df["rating_difference"] = df["player_rating"] - df["opponent_rating"]
         
-        # Преобразуем результаты партий в числовые значения
+        
         result_map = {
             "win": 1.0,
             "agreed": 0.5, 
